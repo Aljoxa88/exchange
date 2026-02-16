@@ -1,0 +1,29 @@
+<div class="form-field">
+  @if (label()) {
+    <label class="form-label">
+      {{ label() }}
+      @if (required()) {
+        <span class="required-marker">*</span>
+      }
+    </label>
+  }
+
+  <input
+    type="text"
+    inputmode="decimal"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [class.invalid]="isInvalid()"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+    (keydown)="onKeyDown($event)"
+    class="form-input"
+  />
+
+  @if (isInvalid() && errorKey()) {
+    <div class="error-message">
+      {{ errorKey() | translate:errorParams() }}
+    </div>
+  }
+</div>

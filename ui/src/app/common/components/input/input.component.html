@@ -1,0 +1,28 @@
+<div class="form-field">
+  @if (label()) {
+    <label class="form-label">
+      {{ label() }}
+      @if (required()) {
+        <span class="required-marker">*</span>
+      }
+    </label>
+  }
+
+  <input
+    [type]="type()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [disabled]="disabled()"
+    [class.invalid]="isInvalid()"
+    [attr.maxlength]="maxLength()"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+    class="form-input"
+  />
+
+  @if (isInvalid() && errorKey()) {
+    <div class="error-message">
+      {{ errorKey() | translate:errorParams() }}
+    </div>
+  }
+</div>

@@ -1,0 +1,29 @@
+@if (loading()) {
+  <div class="fee-summary loading-state">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <span>{{ 'fee.calculating' | translate }}</span>
+    </div>
+  </div>
+} @else if (error()) {
+  <div class="fee-summary error-state">
+    <div class="error-message">{{ 'fee.error' | translate }}</div>
+  </div>
+} @else if (calculatedFee() !== null) {
+  <div class="fee-summary">
+    <div class="fee-row">
+      <span>{{ 'fee.amount' | translate }}:</span>
+      <span>{{ currencySymbol() }}{{ amount() | number:'1.2-2' }}</span>
+    </div>
+
+    <div class="fee-row">
+      <span>{{ 'fee.fee' | translate }}:</span>
+      <span>{{ currencySymbol() }}{{ calculatedFee() | number:'1.2-2' }}</span>
+    </div>
+
+    <div class="total-row">
+      <strong>{{ 'fee.total' | translate }}:</strong>
+      <strong>{{ currencySymbol() }}{{ totalAmount() | number:'1.2-2' }}</strong>
+    </div>
+  </div>
+}

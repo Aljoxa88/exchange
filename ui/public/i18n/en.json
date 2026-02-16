@@ -1,0 +1,115 @@
+
+{
+  "currency": {
+    "USD": "US Dollar",
+    "EUR": "Euro",
+    "GBP": "British Pound",
+    "JPY": "Japanese Yen",
+    "CNY": "Chinese Yuan",
+    "AUD": "Australian Dollar",
+    "CAD": "Canadian Dollar",
+    "CHF": "Swiss Franc",
+    "INR": "Indian Rupee",
+    "RUB": "Russian Ruble",
+    "BRL": "Brazilian Real",
+    "MXN": "Mexican Peso",
+    "KRW": "South Korean Won",
+    "SGD": "Singapore Dollar",
+    "HKD": "Hong Kong Dollar",
+    "NOK": "Norwegian Krone",
+    "SEK": "Swedish Krona",
+    "NZD": "New Zealand Dollar",
+    "TRY": "Turkish Lira",
+    "ZAR": "South African Rand"
+  },
+  "symbol": {
+    "USD": "$",
+    "EUR": "€",
+    "GBP": "£",
+    "JPY": "¥",
+    "CNY": "¥",
+    "AUD": "A$",
+    "CAD": "C$",
+    "CHF": "CHF",
+    "INR": "₹",
+    "RUB": "₽",
+    "BRL": "R$",
+    "MXN": "MX$",
+    "KRW": "₩",
+    "SGD": "S$",
+    "HKD": "HK$",
+    "NOK": "kr",
+    "SEK": "kr",
+    "NZD": "NZ$",
+    "TRY": "₺",
+    "ZAR": "R"
+  },
+  "form": {
+    "recipient": "Recipient",
+    "recipientIban": "Recipient IBAN",
+    "amount": "Amount",
+    "currency": "Currency",
+    "submit": "Create Payment",
+    "reset": "Reset"
+  },
+  "validation": {
+    "required": "This field is required",
+    "maxlength": "Maximum length is {{requiredLength}}",
+    "minlength": "Minimum length is {{requiredLength}}",
+    "pattern": "Invalid format",
+    "email": "Invalid email address",
+    "min": "Minimum value is {{min}}",
+    "max": "Maximum value is {{max}}",
+    "number": "Please enter a valid number",
+    "invalid": "Invalid value"
+  },
+  "error": {
+    "unknown": "Unknown error",
+    "validation": "Validation error",
+    "general": {
+      "notBlank": "This field cannot be blank",
+      "notNull": "This field is required"
+    },
+    "createPaymentRequest": {
+      "recipientIban": "Invalid IBAN format. IBAN must be 15-34 characters with uppercase letters and numbers only",
+      "amount": {
+        "min": "Amount must be greater than or equal to 0.01"
+      }
+    }
+  },
+  "fee": {
+    "calculating": "Calculating fee...",
+    "amount": "Amount",
+    "fee": "Fee",
+    "total": "Total Amount",
+    "error": "Failed to calculate fee"
+  },
+  "payment": {
+    "create": "Create Payment",
+    "success": "Payment created successfully!",
+    "error": "Failed to create payment",
+    "list": "Payment List",
+    "loading": "Loading payments...",
+    "noPayments": "No payments found"
+  },
+  "table": {
+    "id": "ID",
+    "date": "Date",
+    "recipient": "Recipient",
+    "iban": "IBAN",
+    "recipientIban": "Recipient IBAN",
+    "amount": "Amount",
+    "currency": "Currency",
+    "fee": "Fee",
+    "createdAt": "Created At"
+  },
+  "pagination": {
+    "showing": "Showing {{count}} of {{total}} payments",
+    "itemsPerPage": "Items per page",
+    "first": "First page",
+    "previous": "Previous page",
+    "next": "Next page",
+    "last": "Last page",
+    "page": "Page"
+  }
+}

@@ -1,0 +1,111 @@
+<div class="payment-table-container">
+  <div class="table-header">
+    <h2>{{ 'payment.list' | translate }}</h2>
+  </div>
+
+  @if (loading()) {
+    <div class="loading">{{ 'payment.loading' | translate }}</div>
+  } @else if (error()) {
+    <div class="error">{{ error() }}</div>
+  } @else if (payments().length === 0) {
+    <div class="no-data">{{ 'payment.noPayments' | translate }}</div>
+  } @else {
+    <div class="table-container">
+      <table class="payment-table">
+        <thead>
+        <tr>
+          <th>{{ 'table.id' | translate }}</th>
+          <th>{{ 'table.date' | translate }}</th>
+          <th>{{ 'table.recipient' | translate }}</th>
+          <th>{{ 'table.iban' | translate }}</th>
+          <th>{{ 'table.amount' | translate }}</th>
+          <th>{{ 'table.currency' | translate }}</th>
+          <th>{{ 'table.fee' | translate }}</th>
+        </tr>
+        </thead>
+
+        <tbody>
+          @for (payment of payments(); track payment.id) {
+            <tr>
+              <td>{{ payment.id }}</td>
+              <td>{{ formatDate(payment.createdAt) }}</td>
+              <td>{{ payment.recipient }}</td>
+              <td class="iban">{{ payment.iban }}</td>
+              <td class="amount">{{ payment.amount | number:'1.2-2' }}</td>
+              <td>{{ payment.currency }}</td>
+              <td class="fee">{{ payment.fee | number:'1.2-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <div class="pagination-info">
+        {{ 'pagination.showing' | translate:{count: payments().length, total: totalElements()} }}
+      </div>
+
+      <div class="pagination-controls">
+        <div class="page-size-selector">
+          <label for="pageSize">{{ 'pagination.itemsPerPage' | translate }}:</label>
+          <select
+            id="pageSize"
+            [value]="pageRequest().size"
+            (change)="onPageSizeChange($any($event.target).value)">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="20">20</option>
+            <option [value]="50">50</option>
+          </select>
+        </div>
+
+        @if (totalPages() > 1) {
+          <div class="page-numbers">
+            <button
+              class="page-btn"
+              [disabled]="currentPage() === 0"
+              (click)="onPageChange(0)"
+              [attr.aria-label]="'pagination.first' | translate">
+              «
+            </button>
+
+            <button
+              class="page-btn"
+              [disabled]="currentPage() === 0"
+              (click)="onPageChange(currentPage() - 1)"
+              [attr.aria-label]="'pagination.previous' | translate">
+              ‹
+            </button>
+
+            @for (pageNum of pageNumbers(); track pageNum) {
+              <button
+                class="page-btn"
+                [class.active]="pageNum === currentPage()"
+                [disabled]="pageNum === currentPage()"
+                (click)="onPageChange(pageNum)"
+                [attr.aria-label]="('pagination.page' | translate) + ' ' + (pageNum + 1)">
+                {{ pageNum + 1 }}
+              </button>
+            }
+
+            <button
+              class="page-btn"
+              [disabled]="currentPage() === totalPages() - 1"
+              (click)="onPageChange(currentPage() + 1)"
+              [attr.aria-label]="'pagination.next' | translate">
+              ›
+            </button>
+
+            <button
+              class="page-btn"
+              [disabled]="currentPage() === totalPages() - 1"
+              (click)="onPageChange(totalPages() - 1)"
+              [attr.aria-label]="'pagination.last' | translate">
+              »
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

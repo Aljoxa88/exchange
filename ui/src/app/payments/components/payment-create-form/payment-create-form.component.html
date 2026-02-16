@@ -1,0 +1,98 @@
+<div class="payment-form-container">
+  <div class="form-header">
+    <h2>{{ 'payment.create' | translate }}</h2>
+  </div>
+
+  <form [formGroup]="paymentForm" (ngSubmit)="onSubmit()" class="payment-form">
+
+    <app-input
+      [label]="'form.recipient' | translate"
+      [placeholder]="'Enter recipient name'"
+      [required]="true"
+      formControlName="recipient"
+    />
+
+    <app-input
+      [label]="'form.recipientIban' | translate"
+      [placeholder]="'Enter IBAN (15-34 characters)'"
+      [required]="true"
+      formControlName="recipientIban"
+    />
+
+    <div class="form-row">
+      <app-number-input
+        [label]="'form.amount' | translate"
+        [placeholder]="'0.00'"
+        [required]="true"
+        [min]="0.01"
+        [step]="0.01"
+        formControlName="amount"
+      />
+
+      <div class="form-group">
+        <label for="currency">{{ 'form.currency' | translate }} *</label>
+        <select
+          id="currency"
+          formControlName="currency"
+          class="form-select"
+        >
+          @for (currency of supportedCurrencies(); track currency.value) {
+            <option [value]="currency.value">
+              {{ currency.value }} ({{ 'currency.' + currency.value | translate }})
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (paymentForm.controls.amount.value > 0 && paymentForm.controls.currency.value) {
+      <app-fee-calculator
+        [amount]="paymentForm.controls.amount.value"
+        [currency]="paymentForm.controls.currency.value"
+      />
+    }
+
+    @if (validationErrors().length > 0) {
+      <div class="validation-errors">
+        @for (error of validationErrors(); track $index) {
+          <div class="alert alert-danger">
+            <div class="alert-content">
+              <span class="alert-icon">⚠️</span>
+              <span class="alert-message">{{ error.translatedMessage }}</span>
+            </div>
+            <button
+              type="button"
+              class="alert-close"
+              (click)="dismissError($index)"
+              aria-label="Close">
+              ×
+            </button>
+          </div>
+        }
+      </div>
+    }
+
+    <div class="form-actions">
+      <button
+        type="button"
+        (click)="resetForm()"
+        class="btn btn-secondary"
+        [disabled]="loading()">
+        {{ 'form.reset' | translate }}
+      </button>
+
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="loading() || paymentForm.invalid">
+        {{ 'form.submit' | translate }}
+      </button>
+    </div>
+
+    @if (success()) {
+      <div class="success-message">
+        {{ 'payment.success' | translate }}
+      </div>
+    }
+  </form>
+</div>
